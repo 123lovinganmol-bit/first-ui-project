@@ -1,6 +1,61 @@
 import React from 'react'
 
 function Services() {
+
+
+const cont=[
+  {
+    image:"Group 7.png",
+    heading:"Dentistry",
+    para:"Get consultation Form our Dentistry team"
+  },
+  {
+    image:"Group 8.png",
+    heading:"Dentistry",
+    para:"Get consultation Form our Dentistry team"
+  },
+  {
+    image:"Group 9.png",
+    heading:"Dentistry",
+    para:"Get consultation Form our Dentistry team"
+  },
+  {
+    image:"Group 10.png",
+    heading:"Dentistry",
+    para:"Get consultation Form our Dentistry team"
+  },
+  {
+    image:"Group 11.png",
+    heading:"Dentistry",
+    para:"Get consultation Form our Dentistry team"
+  },
+  {
+    image:"Group 12.png",
+    heading:"Dentistry",
+    para:"Get consultation Form our Dentistry team"
+  },
+  {
+    image:"Group 13.png",
+    heading:"Dentistry",
+    para:"Get consultation Form our Dentistry team"
+  },
+  {
+    image:"Group 14.png",
+    heading:"Dentistry",
+    para:"Get consultation Form our Dentistry team"
+  },
+  {
+    image:"Group 15.png",
+    heading:"Dentistry",
+    para:"Get consultation Form our Dentistry team"
+  },
+  {
+    image:"Group 12.png",
+    heading:"Dentistry",
+    para:"Get consultation Form our Dentistry team"
+  },
+]
+
   return (
     <div>
       <div className='text-center bg-[#E8E6EB] p-10'>

@@ -1,6 +1,10 @@
 import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { FaBars } from "react-icons/fa";
+import { useContext } from 'react';
+import { ThemeContext } from './context'
+import { MdDarkMode } from "react-icons/md";
+import { CiLight } from "react-icons/ci";
 
 let values = [
   { id: 1, path: "/", element: "Home" },
@@ -10,12 +14,14 @@ let values = [
 ];
 
 function Nav() {
+    const { darkMode, toggleTheme } = useContext(ThemeContext);
+
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="">
+    <div className={`${darkMode === "dark" ? "bg-yellow-300" : ""}`}>
       <div className="flex justify-between items-center px-6 h-20 shadow-md">
-        <h1 className="text-2xl font-bold text-gray-600">
+        <h1 className={`text-2xl font-bold text-gray-600 ${darkMode==="dark"?"text-white":""}`}>
           Dr. Gaurav Jadon
         </h1>
 
@@ -33,6 +39,13 @@ function Nav() {
         >
           <FaBars />
         </button>
+
+        <div>
+        <button className='bg-black opacity-50 w-16 h-8 rounded-2xl' onClick={toggleTheme}>
+          <div className={`w-7 h-7 rounded-full bg-white flex justify-center items-center transition-transform duration-700 ${darkMode === "dark" ? "translate-x-8" : "translate-x-1"}`}
+          >{darkMode==="dark"?<MdDarkMode/>:<CiLight/>}</div>
+        </button>
+      </div>
       </div>
 
       <div

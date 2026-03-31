@@ -1,17 +1,65 @@
 import React from 'react'
+import { useState, useEffect } from 'react';
+import { LuArrowBigRight } from "react-icons/lu";
+import { LuArrowBigLeft } from "react-icons/lu";
+import { useContext } from 'react';
+import { ThemeContext } from './context'
+
 
 function Home() {
+    const { darkMode, toggleTheme } = useContext(ThemeContext);
+    const [val, setstate] = useState(0)
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setstate((prev) =>
+                prev = (prev + 1) % value.length
+            );
+        }, 3000);
+
+        return () => clearInterval(interval);
+    }, [])
+
+    function nextslide() {
+            setstate((prev) =>
+            (prev+1)%value.length
+            );
+    }
+    function prevslide() {
+            setstate((prev) =>
+            prev===0? (value.length)-1:(prev-1)%value.length
+            );
+    }
+
+    let value = [
+        {
+            elements: "Slide 1",
+            image: "imgmain.jpg"
+        },
+        {
+            elements: "Slide 2",
+            image: "imgcard.jpg"
+        },
+        {
+            elements: "Slide 3",
+            image: "bgimg.jpg"
+        }
+    ]
+
     return (
-        <div className='w-full top-100'>
+        <div className={`w-full top-100 ${darkMode==="dark"?"bg-slate-500 text-blue-800":"bg-white"}`}>
             <div className='h-250 md:h-screen'>
                 <div className='z-0'>
-                    <img className='h-screen w-full absolute' src="imgmain.jpg" alt="" />
+                    <img className='h-screen w-full absolute z-0' src={value[val].image} alt="" />
                 </div>
+                <button className="z-10 absolute right-0 top-100 bg-white opacity-30 rounded-2xl mr-5" onClick={nextslide}><LuArrowBigRight className='w-10 h-10'/>
+</button>
+            <button className="z-10 absolute top-100 bg-white opacity-30 rounded-2xl ml-5" onClick={prevslide}><LuArrowBigLeft className='w-10 h-10'/>
+</button>
                 <div className='absolute text-white z-1 flex-col items-center h-screen p-10 w-full'>
                     <div>
-                        <h1 className='text-4xl font-bold md:w-80 leading-15 overflow-auto'>A decade of experience as
+                        <h1 className={`text-4xl font-bold md:w-80 leading-15 overflow-auto ${darkMode==="dark"?"text-yellow-500":""}`}>A decade of experience as
                             an Orthopaedician.</h1>
-                        <p className='pt-5 md:w-70'>Experience best-in-class consultation & treatment plans</p>
+                        <p className={`pt-5 md:w-70 ${darkMode==="dark"?"text-yellow-500":""}`}>Experience best-in-class consultation & treatment plans</p>
                     </div>
                     <div className='w-full border-2 mt-5 md:mt-60 mb-5'></div>
                     <div className='hidden md:flex justify-around mt-5 mb-5'>
@@ -78,9 +126,9 @@ function Home() {
                 </div>
                 <div className='md:w-1/2'>
                     <h1 className='text-2xl font-bold flex justify-center'>Areas of Expertise</h1>
-                    <p className='text-2xl pt-10'>Leading Consultant Pediatrician with 28 years of experience in General Pediatrics, Neonatology, and Pediatric Intensive Care. Trusted for compassionate, evidence-based care.</p>
+                    <p className={`text-2xl pt-10`}>Leading Consultant Pediatrician with 28 years of experience in General Pediatrics, Neonatology, and Pediatric Intensive Care. Trusted for compassionate, evidence-based care.</p>
                     <div className='flex justify-end pt-10'>
-                        <button className='md:w-30 h-10 bg-[#2E424D]'>Read More</button>
+                        <button className={`md:w-30 h-10 bg-[#2E424D]`}>Read More</button>
                     </div>
                 </div>
             </div>
